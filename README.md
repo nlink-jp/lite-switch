@@ -43,6 +43,9 @@ api_key  = "sk-..."
 name = "gpt-4o-mini"
 ```
 
+A key the file does not know — a typo, say — is an error that names it, not a
+setting silently ignored.
+
 **Priority order (highest first):** CLI flags → environment variables → config file → compiled-in defaults
 
 | Environment variable    | Description        |

@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -58,6 +59,22 @@ func TestLoad_Valid(t *testing.T) {
 	}
 	if cfg.Switches[0].Tag != "foo" {
 		t.Errorf("Switches[0].Tag = %q", cfg.Switches[0].Tag)
+	}
+}
+
+// A key the config does not know — a typo, or a setting from another tool —
+// is refused with its name rather than silently ignored, so a setting that
+// seems to do nothing cannot be one that was never read.
+func TestLoadRefusesUnknownKeys(t *testing.T) {
+	dir := t.TempDir()
+	cfgPath := filepath.Join(dir, "config.toml")
+	swPath := filepath.Join(dir, "switches.yaml")
+	writeFile(t, cfgPath, "[api]\nbase_url = \"http://localhost:1234/v1\"\nmax_retires = 3\n\n[model]\nname = \"m\"\n")
+	writeFile(t, swPath, validSwitches)
+
+	_, err := Load(cfgPath, swPath)
+	if err == nil || !strings.Contains(err.Error(), "api.max_retires") {
+		t.Fatalf("Load = %v, want an error naming api.max_retires", err)
 	}
 }
 

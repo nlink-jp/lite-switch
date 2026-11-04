@@ -2,7 +2,7 @@
 
 ## 前提条件
 
-- Go 1.22 以降
+- Go 1.23 以降
 - OpenAI 互換の LLM API（OpenAI、LM Studio、Ollama など）
 
 ## インストール

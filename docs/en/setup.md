@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Go 1.22 or later
+- Go 1.23 or later
 - An OpenAI-compatible LLM API (OpenAI, LM Studio, Ollama, etc.)
 
 ## Installation
