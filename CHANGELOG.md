@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- `make package` runs `govulncheck ./...` first (`make vuln`) and stops on a
+  finding, so a release cannot be built past one.
+- `make check` passes again. It stopped at lint on a deferred
+  `resp.Body.Close()` whose result was dropped without saying so; it is now
+  written `_ =`. Nothing the tool does changed.
+
 ## [0.3.0] - 2026-11-04
 
 ### Changed
