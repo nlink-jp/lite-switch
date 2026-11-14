@@ -163,7 +163,7 @@ func (c *Client) doRequest(ctx context.Context, body []byte) (*ChatResponse, err
 	if err != nil {
 		return nil, &retryableError{err: fmt.Errorf("sending request: %w", err)}
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
